@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Statistics - Jordan Food Security</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div id="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Floating Navigation -->
+    <div id="floating-nav">
+        <div class="nav-container">
+            <div class="nav-progress">
+                <div class="nav-progress-bar"></div>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="agriculture.html" class="nav-link active">
+                    <i class="fas fa-tractor"></i>
+                    <span>Agriculture</span>
+                </a>
+                <a href="irrigation.html" class="nav-link">
+                    <i class="fas fa-tint"></i>
+                    <span>Irrigation</span>
+                </a>
+                <a href="crops.html" class="nav-link">
+                    <i class="fas fa-leaf"></i>
+                    <span>Crops & Plants</span>
+                </a>
+                <a href="vertical.html" class="nav-link">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Vertical Farming</span>
+                </a>
+                <a href="diseases.html" class="nav-link">
+                    <i class="fas fa-bug"></i>
+                    <span>Plant Diseases</span>
+                </a>
+                <a href="contact.html" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agriculture Statistics Section -->
+    <section id="agriculture">
+        <h2 class="section-title">Agricultural Statistics</h2>
+        
+        <div class="glass-card">
+            <h3 class="card-title">Types of Agriculture in Jordan</h3>
+            <div class="chart-container">
+                <canvas id="agricultureChart"></canvas>
+            </div>
+            <p class="card-content">
+                Jordan's agriculture is diverse, ranging from traditional field crops to modern greenhouse farming. 
+                The country has seen significant growth in protected agriculture, which now accounts for a substantial 
+                portion of vegetable production.
+            </p>
+        </div>
+        
+        <div class="glass-card">
+            <h3 class="card-title">Agricultural Land Use</h3>
+            <div class="chart-container">
+                <canvas id="landUseChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 class="card-title">Regional Distribution</h3>
+            <p class="card-content">
+                <strong>Jordan Valley:</strong> Intensive agriculture with year-round production<br>
+                <strong>Highlands:</strong> Rain-fed crops like olives and grains<br>
+                <strong>Eastern Desert:</strong> Limited agriculture due to arid conditions<br>
+                <strong>Southern Region:</strong> Specialized crops adapted to dry climate
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Jordan Food Security Initiative &copy; 2023 | Promoting Sustainable Agriculture</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+    // Navigation Progress Bar
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded - initializing progress bar');
+        
+        // Initialize progress bar
+        updateProgressBar();
+        
+        // Update on scroll
+        window.addEventListener('scroll', updateProgressBar);
+        
+        // Also update on resize
+        window.addEventListener('resize', updateProgressBar);
+        
+        // Splash screen functionality (only on index page)
+        const splashScreen = document.getElementById('splash-screen');
+        const splashProgress = document.querySelector('.loading-progress');
+        
+        if (splashScreen && splashProgress) {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 2;
+                splashProgress.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        splashScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            splashScreen.style.display = 'none';
+                        }, 800);
+                    }, 500);
+                }
+            }, 40);
+        }
+        
+        // Theme toggle functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            });
+        }
+        
+        // GSAP animations for cards
+        if (typeof gsap !== 'undefined') {
+            gsap.from('.glass-card', {
+                duration: 1,
+                y: 50,
+                opacity: 0,
+                stagger: 0.2,
+                ease: "power3.out"
+            });
+        }
+    });
+
+    function updateProgressBar() {
+        const progressBar = document.querySelector('.nav-progress-bar');
+        
+        if (progressBar) {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            
+            progressBar.style.width = Math.min(scrollPercentage, 100) + '%';
+        }
+    }
+</script>
+<script>
+    // Navigation Progress Bar
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM loaded - initializing progress bar');
+        
+        // Initialize progress bar
+        updateProgressBar();
+        
+        // Update on scroll
+        window.addEventListener('scroll', updateProgressBar);
+        
+        // Also update on resize
+        window.addEventListener('resize', updateProgressBar);
+        
+        // Splash screen functionality (only for index.html)
+        const splashScreen = document.getElementById('splash-screen');
+        const splashProgress = document.querySelector('.loading-progress');
+        
+        if (splashScreen && splashProgress) {
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 2;
+                splashProgress.style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        splashScreen.style.opacity = '0';
+                        setTimeout(() => {
+                            splashScreen.style.display = 'none';
+                        }, 800);
+                    }, 500);
+                }
+            }, 40);
+        }
+        
+        // Theme toggle functionality - UPDATED VERSION
+        const themeToggle = document.getElementById('theme-toggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+                // Toggle dark mode
+                document.body.classList.toggle('dark-mode');
+                
+                // Save preference
+                const isDarkMode = document.body.classList.contains('dark-mode');
+                localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+                
+                // Update icon
+                const icon = this.querySelector('i');
+                if (icon) {
+                    if (isDarkMode) {
+                        icon.className = 'fas fa-sun';
+                    } else {
+                        icon.className = 'fas fa-moon';
+                    }
+                }
+            });
+        }
+    });
+
+    function updateProgressBar() {
+        const progressBar = document.querySelector('.nav-progress-bar');
+        
+        if (progressBar) {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            
+            progressBar.style.width = Math.min(scrollPercentage, 100) + '%';
+        }
+    }
+
+    // Simple GSAP animations for cards
+    if (typeof gsap !== 'undefined') {
+        gsap.from('', {
+            duration: 1,
+            y: 50,
+            opacity: 0,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+        
+    }
+    
+</script>
+
+</body>
+</html>
